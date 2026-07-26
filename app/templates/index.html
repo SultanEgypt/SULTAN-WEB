@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULTAN EGYPT 🇪🇬</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,Helvetica,sans-serif;
+        }
+
+        body{
+            background:#0f1117;
+            color:white;
+        }
+
+        .container{
+            width:900px;
+            margin:40px auto;
+        }
+
+        .card{
+            background:#1b1f2a;
+            border-radius:15px;
+            padding:30px;
+            box-shadow:0 0 25px rgba(0,0,0,.4);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+            color:#00d4ff;
+        }
+
+        label{
+            display:block;
+            margin-top:20px;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        input,
+        select{
+
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:8px;
+            background:#2b3245;
+            color:white;
+            font-size:15px;
+
+        }
+
+        input[type=file]{
+            padding:10px;
+        }
+
+button{
+
+    margin-top:25px;
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#00bcd4;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#0097a7;
+
+}
+
+.results button{
+
+    width:auto;
+    margin-top:0;
+    padding:12px 20px;
+    font-size:15px;
+
+}
+
+.results{
+
+    margin-top:35px;
+    background:#10141d;
+    border-radius:10px;
+    padding:20px;
+    min-height:220px;
+
+}
+
+textarea{
+
+    width:100%;
+    height:450px;
+    background:#151b28;
+    color:#00ff90;
+    border:none;
+    resize:none;
+    padding:15px;
+    border-radius:8px;
+    font-family:Consolas, monospace;
+    font-size:14px;
+    white-space:pre;
+
+}
+
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>SULTAN EGYPT 🇪🇬</h1>
+
+<form id="analyzeForm" enctype="multipart/form-data">
+
+<label>Select Library</label>
+
+<input
+type="file"
+name="file"
+accept=".so,.lib"
+required
+>
+
+<label>Keywords</label>
+
+<input
+type="text"
+name="keywords"
+placeholder="ban,report,anticheat"
+required
+>
+
+<label>Output Format</label>
+
+<select name="output_format">
+
+    <option value="PATCH_LIB">PATCH_LIB</option>
+
+</select>
+
+<div style="display:flex;gap:10px;margin-top:25px;">
+
+    <button
+        type="submit"
+        style="flex:1;">
+        ANALYZE
+    </button>
+
+    <button
+        type="button"
+        id="developerBtn"
+        style="width:180px;">
+        👨‍💻 Developer
+    </button>
+
+</div>
+
+</form>
+
+<div class="results">
+
+    <h3 id="resultTitle" style="margin-bottom:15px;">
+        Results (0)
+    </h3>
+
+<textarea
+    id="results"
+    readonly
+>Results will appear here...</textarea>
+
+    <div
+        style="
+        margin-top:20px;
+        display:flex;
+        gap:10px;
+        ">
+
+        <button
+            type="button"
+            id="copyBtn">
+            📋 Copy Results
+        </button>
+
+        <button
+            type="button"
+            id="clearBtn">
+            🗑 Clear
+        </button>
+
+        <button
+            type="button"
+            id="downloadBtn">
+            💾 Download
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+<div id="developerModal"
+style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.75);
+justify-content:center;
+align-items:center;
+">
+
+<div
+style="
+width:420px;
+background:#1b1f2a;
+padding:25px;
+border-radius:15px;
+text-align:center;
+">
+
+<h2 style="color:#00d4ff;">
+Developer
+</h2>
+
+<p>
+<b>Name:</b><br>
+SULTAN EGYPT 🇪🇬
+</p>
+
+<p>
+<b>Telegram Channel</b><br>
+
+<a href="https://t.me/Sultan_Vip_99"
+target="_blank"
+style="color:#00d4ff;text-decoration:none;">
+
+📢 Join Channel
+
+</a>
+
+</p>
+
+<p>
+
+<b>Telegram User</b><br>
+
+<a href="https://t.me/SULTAN_VIP_29"
+target="_blank"
+style="color:#00d4ff;text-decoration:none;">
+
+💬 @SULTAN_VIP_29
+
+</a>
+
+</p>
+
+<p>
+<b>Version</b><br>
+v1.0
+</p>
+
+<button
+type="button"
+id="closeDeveloper">
+Close
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const form = document.getElementById("analyzeForm");
+const resultBox = document.getElementById("results");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    try{
+
+        const response = await fetch("/analyze",{
+            method:"POST",
+            body:data
+        });
+
+        if(!response.ok){
+
+            resultBox.value = "Server Error : " + response.status;
+            return;
+
+        }
+
+        const json = await response.json();
+
+        resultBox.value = json.result;
+
+        const count = json.result
+            .split("\n")
+            .filter(line => line.trim() !== "")
+            .length;
+
+        document.getElementById("resultTitle").innerText =
+            "Results (" + count + ")";
+
+    }
+
+    catch(error){
+
+        resultBox.value = error;
+
+    }
+
+});
+
+document.getElementById("copyBtn").onclick = function(){
+
+    navigator.clipboard.writeText(resultBox.value);
+
+    alert("Results copied.");
+
+};
+
+document.getElementById("clearBtn").onclick = function(){
+
+    form.reset();
+
+    resultBox.value = "";
+
+    document.getElementById("resultTitle").innerText =
+        "Results (0)";
+
+};
+
+document.getElementById("downloadBtn").onclick = function(){
+
+    const blob = new Blob(
+        [resultBox.value],
+        {
+            type:"text/plain"
+        }
+    );
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "SULTAN EGYPT.cpp";
+
+    link.click();
+
+};
+
+document.getElementById("developerBtn").onclick = function(){
+
+    document.getElementById("developerModal").style.display = "flex";
+
+};
+
+document.getElementById("closeDeveloper").onclick = function(){
+
+    document.getElementById("developerModal").style.display = "none";
+
+};
+
+</script>
+
+
+</body>
+
+</html>
